@@ -86,6 +86,7 @@ describe('ParticipantTable rendering', () => {
         onRemove={noop}
         onAddEmpty={noop}
         onClear={noop}
+        onShuffle={noop}
         disabled={false}
       />,
     );
@@ -103,11 +104,12 @@ describe('ParticipantTable rendering', () => {
         onRemove={noop}
         onAddEmpty={noop}
         onClear={noop}
+        onShuffle={noop}
         disabled
-      />,
+      />
     );
 
-    expect((html.match(/disabled=""/g) ?? []).length).toBeGreaterThanOrEqual(6);
+    expect((html.match(/disabled=""/g) ?? []).length).toBeGreaterThanOrEqual(7);
   });
 
   it('shows instructions when the list is empty', () => {
@@ -118,10 +120,26 @@ describe('ParticipantTable rendering', () => {
         onRemove={noop}
         onAddEmpty={noop}
         onClear={noop}
+        onShuffle={noop}
+        disabled={false}
+      />
+    );
+    expect(html).toContain('Список пуст');
+  });
+
+  it('disables shuffle for a single participant', () => {
+    const html = renderToStaticMarkup(
+      <ParticipantTable
+        participants={makeParticipants(1)}
+        onUpdate={noop}
+        onRemove={noop}
+        onAddEmpty={noop}
+        onClear={noop}
+        onShuffle={noop}
         disabled={false}
       />,
     );
-    expect(html).toContain('Список пуст');
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>\s*🔀 Перемешать\s*<\/button>/);
   });
 });
 

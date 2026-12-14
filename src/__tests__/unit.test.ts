@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseParticipants } from '../lib/parseParticipants';
 import { randomInt } from '../lib/random';
+import { shuffle } from '../lib/shuffle';
 import { computeTargetRotation, sectorAtPointer } from '../lib/wheel';
 
 describe('parseParticipants', () => {
@@ -82,6 +83,34 @@ describe('randomInt', () => {
     expect(() => randomInt(0)).toThrow(RangeError);
     expect(() => randomInt(-1)).toThrow(RangeError);
     expect(() => randomInt(1.5)).toThrow(RangeError);
+  });
+});
+
+describe('shuffle', () => {
+  it('returns a permutation without mutating the source', () => {
+    const source = ['a', 'b', 'c', 'd', 'e'];
+    const shuffled = shuffle(source, () => 0);
+
+    expect(source).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect([...shuffled].sort()).toEqual([...source].sort());
+  });
+
+  it('is deterministic for a fixed random source', () => {
+    expect(shuffle([1, 2, 3], () => 0)).toEqual([2, 3, 1]);
+  });
+
+  it('keeps empty and single-item arrays unchanged', () => {
+    expect(shuffle([])).toEqual([]);
+    expect(shuffle(['one'])).toEqual(['one']);
+  });
+
+  it('eventually changes the order with real randomness', () => {
+    const source = Array.from({ length: 10 }, (_, index) => index);
+    const orders = new Set<string>();
+    for (let i = 0; i < 50; i += 1) {
+      orders.add(shuffle(source).join(','));
+    }
+    expect(orders.size).toBeGreaterThan(1);
   });
 });
 

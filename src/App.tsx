@@ -10,7 +10,7 @@ import styles from './App.module.css';
 
 export function App() {
   const [text, setText] = useState('');
-  const { participants, load, addEmpty, update, remove, clear } = useParticipants();
+  const { participants, load, addEmpty, update, remove, clear, shuffle } = useParticipants();
   const { isSpinning, rotation, spinDuration, winner, spinId, error, spin, finish, reset } =
     useSpin();
 
@@ -47,6 +47,7 @@ export function App() {
               onRemove={remove}
               onAddEmpty={addEmpty}
               onClear={clear}
+              onShuffle={shuffle}
               disabled={isSpinning}
             />
           </div>

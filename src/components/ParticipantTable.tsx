@@ -7,6 +7,7 @@ export interface ParticipantTableProps {
   onRemove: (id: string) => void;
   onAddEmpty: () => void;
   onClear: () => void;
+  onShuffle: () => void;
   disabled: boolean;
 }
 
@@ -16,6 +17,7 @@ export function ParticipantTable({
   onRemove,
   onAddEmpty,
   onClear,
+  onShuffle,
   disabled,
 }: ParticipantTableProps) {
   const hasAny = participants.some((p) => p.name.trim() || p.email.trim());
@@ -30,6 +32,11 @@ export function ParticipantTable({
     onClear();
   };
 
+  const handleShuffle = () => {
+    if (disabled) return;
+    onShuffle();
+  };
+
   return (
     <section className={styles.card} aria-labelledby="table-title">
       <div className={styles.toolbar}>
@@ -40,6 +47,15 @@ export function ParticipantTable({
           </span>
         </h2>
         <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.btnSecondary}
+            onClick={handleShuffle}
+            disabled={disabled || participants.length < 2}
+            title="Перемешать порядок участников"
+          >
+            🔀 Перемешать
+          </button>
           <button type="button" className={styles.btnSecondary} onClick={handleAdd} disabled={disabled}>
             + Добавить
           </button>

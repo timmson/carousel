@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { shuffle as shuffleArray } from '../lib/shuffle';
 import type { ParsedParticipant, Participant } from '../types';
 
 function createId(): string {
@@ -25,6 +26,7 @@ export interface ParticipantsApi {
   update: (id: string, patch: Partial<Pick<Participant, 'name' | 'email'>>) => void;
   remove: (id: string) => void;
   clear: () => void;
+  shuffle: () => void;
 }
 
 /**
@@ -79,8 +81,12 @@ export function useParticipants(): ParticipantsApi {
     setParticipants([]);
   }, []);
 
+  const shuffle = useCallback(() => {
+    setParticipants((current) => shuffleArray(current));
+  }, []);
+
   return useMemo(
-    () => ({ participants, load, addEmpty, update, remove, clear }),
-    [participants, load, addEmpty, update, remove, clear],
+    () => ({ participants, load, addEmpty, update, remove, clear, shuffle }),
+    [participants, load, addEmpty, update, remove, clear, shuffle],
   );
 }
